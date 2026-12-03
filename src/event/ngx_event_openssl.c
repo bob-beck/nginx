@@ -706,9 +706,9 @@ ngx_ssl_tai_certificates(ngx_conf_t *cf, ngx_ssl_t *ssl, ngx_array_t *certs,
             goto failed;
         }
 
-        if (SSL_parse_certificates_with_properties(bio, pkeys, creds) == 0) {
+        if (SSL_parse_pem_credentials(bio, pkeys, creds) == 0) {
             ngx_ssl_error(NGX_LOG_EMERG, ssl->log, 0,
-                          "SSL_parse_certificates_with_properties(\"%s\") "
+                          "SSL_parse_pem_credentials(\"%s\") "
                           "failed", cert[i].data);
             BIO_free(bio);
             goto failed;
